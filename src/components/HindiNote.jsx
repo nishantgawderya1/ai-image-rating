@@ -22,7 +22,7 @@ export default function HindiNote({ value, onChange }) {
           marginBottom: 8,
         }}
       >
-        Spot a Hindi spelling mistake? (optional)
+        Is the Hindi text correct in all 4 posters? Note any mistakes (optional)
       </label>
       <textarea
         rows={2}

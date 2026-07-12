@@ -107,6 +107,18 @@ export default function RatingScreen() {
 
         <div
           style={{
+            textAlign: "center",
+            fontWeight: 800,
+            fontSize: 15,
+            marginBottom: 12,
+            color: pickedLetter ? "#16A34A" : COLORS.orange,
+          }}
+        >
+          {pickedLetter ? `✓ You picked Image ${pickedLetter}` : "👆 Tap your favourite poster"}
+        </div>
+
+        <div
+          style={{
             display: "grid",
             gridTemplateColumns: "1fr 1fr",
             gap: 10,
