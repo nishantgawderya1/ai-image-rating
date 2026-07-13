@@ -5,6 +5,7 @@ import { supabase } from "../supabase.js";
 
 const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD;
 const MEDALS = ["🥇", "🥈", "🥉", "4️⃣"];
+const FONT = "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
 
 function PasswordGate({ onUnlock }) {
   const [password, setPassword] = useState("");
@@ -28,6 +29,7 @@ function PasswordGate({ onUnlock }) {
         alignItems: "center",
         justifyContent: "center",
         padding: 16,
+        fontFamily: FONT,
       }}
     >
       <form
@@ -41,8 +43,8 @@ function PasswordGate({ onUnlock }) {
           textAlign: "center",
         }}
       >
-        <div style={{ fontSize: 32, marginBottom: 8 }}>🔒</div>
-        <h2 style={{ color: COLORS.white, fontSize: 18, margin: "0 0 16px" }}>Admin Access</h2>
+        <div style={{ fontSize: 34, marginBottom: 8 }}>🔒</div>
+        <h2 style={{ color: COLORS.white, fontSize: 21, fontWeight: 700, margin: "0 0 18px" }}>Admin Access</h2>
         <input
           type="password"
           value={password}
@@ -56,8 +58,9 @@ function PasswordGate({ onUnlock }) {
             boxSizing: "border-box",
             border: "1.5px solid #374151",
             borderRadius: 10,
-            padding: "11px 14px",
-            fontSize: 14,
+            padding: "12px 14px",
+            fontSize: 15,
+            fontFamily: FONT,
             marginBottom: 12,
             background: "#111827",
             color: COLORS.white,
@@ -65,7 +68,7 @@ function PasswordGate({ onUnlock }) {
           }}
         />
         {wrong && (
-          <div style={{ color: "#F87171", fontSize: 12, marginBottom: 12 }}>Wrong password</div>
+          <div style={{ color: "#F87171", fontSize: 13, marginBottom: 12 }}>Wrong password</div>
         )}
         <button
           type="submit"
@@ -73,11 +76,12 @@ function PasswordGate({ onUnlock }) {
             width: "100%",
             background: COLORS.yellow,
             color: COLORS.black,
-            fontWeight: 800,
+            fontWeight: 700,
             border: "none",
             borderRadius: 12,
-            padding: 12,
-            fontSize: 14,
+            padding: 13,
+            fontSize: 15,
+            fontFamily: FONT,
             cursor: "pointer",
           }}
         >
@@ -95,7 +99,7 @@ function Tabs({ active, onChange }) {
     ["notes", "Hindi Notes"],
   ];
   return (
-    <div style={{ display: "flex", gap: 8, marginBottom: 20 }}>
+    <div style={{ display: "flex", gap: 10, marginBottom: 24, flexWrap: "wrap" }}>
       {tabs.map(([key, label]) => (
         <button
           key={key}
@@ -103,12 +107,13 @@ function Tabs({ active, onChange }) {
           style={{
             border: "none",
             borderRadius: 999,
-            padding: "8px 16px",
-            fontSize: 13,
-            fontWeight: 700,
+            padding: "10px 20px",
+            fontSize: 15,
+            fontWeight: 600,
+            fontFamily: FONT,
             cursor: "pointer",
             background: active === key ? COLORS.yellow : "#1F2937",
-            color: active === key ? COLORS.black : COLORS.gray,
+            color: active === key ? COLORS.black : "#D1D5DB",
           }}
         >
           {label}
@@ -170,44 +175,46 @@ function LeaderboardTab({ ratings }) {
               alignItems: "center",
             }}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <span style={{ fontSize: 20 }}>{MEDALS[i] || "•"}</span>
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <span style={{ fontSize: 26 }}>{MEDALS[i] || "•"}</span>
               <div>
-                <div style={{ color: COLORS.white, fontSize: 14, fontWeight: 700 }}>{m.name}</div>
-                <div style={{ color: COLORS.gray, fontSize: 11 }}>{m.wins} wins</div>
+                <div style={{ color: COLORS.white, fontSize: 17, fontWeight: 600 }}>{m.name}</div>
+                <div style={{ color: "#9CA3AF", fontSize: 13, marginTop: 2 }}>{m.wins} wins</div>
               </div>
             </div>
-            <div style={{ color: COLORS.yellow, fontSize: 22, fontWeight: 800 }}>
+            <div style={{ color: COLORS.yellow, fontSize: 28, fontWeight: 800 }}>
               {m.pct.toFixed(0)}%
             </div>
           </div>
         ))}
       </div>
 
-      <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
-        <thead>
-          <tr style={{ color: COLORS.gray, textAlign: "left" }}>
-            <th style={{ padding: "6px 8px" }}>Prompt</th>
-            <th style={{ padding: "6px 8px" }}>Shop</th>
-            <th style={{ padding: "6px 8px" }}>Winner</th>
-            <th style={{ padding: "6px 8px" }}>2nd</th>
-            <th style={{ padding: "6px 8px" }}>3rd</th>
-            <th style={{ padding: "6px 8px" }}>4th</th>
-          </tr>
-        </thead>
-        <tbody>
-          {promptRows.map(({ prompt, ranked }, i) => (
-            <tr key={prompt.id} style={{ background: i % 2 === 0 ? "#1F2937" : "transparent" }}>
-              <td style={{ padding: "6px 8px", color: COLORS.white }}>{prompt.id}</td>
-              <td style={{ padding: "6px 8px", color: COLORS.gray }}>{prompt.shop}</td>
-              <td style={{ padding: "6px 8px", color: COLORS.yellow }}>{ranked[0]?.name}</td>
-              <td style={{ padding: "6px 8px", color: COLORS.gray }}>{ranked[1]?.name}</td>
-              <td style={{ padding: "6px 8px", color: COLORS.gray }}>{ranked[2]?.name}</td>
-              <td style={{ padding: "6px 8px", color: COLORS.gray }}>{ranked[3]?.name}</td>
+      <div style={{ overflowX: "auto" }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, minWidth: 560 }}>
+          <thead>
+            <tr style={{ color: "#9CA3AF", textAlign: "left", fontSize: 13 }}>
+              <th style={{ padding: "9px 10px", fontWeight: 600 }}>Prompt</th>
+              <th style={{ padding: "9px 10px", fontWeight: 600 }}>Shop</th>
+              <th style={{ padding: "9px 10px", fontWeight: 600 }}>Winner</th>
+              <th style={{ padding: "9px 10px", fontWeight: 600 }}>2nd</th>
+              <th style={{ padding: "9px 10px", fontWeight: 600 }}>3rd</th>
+              <th style={{ padding: "9px 10px", fontWeight: 600 }}>4th</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {promptRows.map(({ prompt, ranked }, i) => (
+              <tr key={prompt.id} style={{ background: i % 2 === 0 ? "#1F2937" : "transparent" }}>
+                <td style={{ padding: "9px 10px", color: COLORS.white, fontWeight: 600 }}>{prompt.id}</td>
+                <td style={{ padding: "9px 10px", color: "#D1D5DB" }}>{prompt.shop}</td>
+                <td style={{ padding: "9px 10px", color: COLORS.yellow, fontWeight: 600 }}>{ranked[0]?.name}</td>
+                <td style={{ padding: "9px 10px", color: "#9CA3AF" }}>{ranked[1]?.name}</td>
+                <td style={{ padding: "9px 10px", color: "#9CA3AF" }}>{ranked[2]?.name}</td>
+                <td style={{ padding: "9px 10px", color: "#9CA3AF" }}>{ranked[3]?.name}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
@@ -218,29 +225,29 @@ function RatersTab({ raters }) {
 
   return (
     <div>
-      <div style={{ marginBottom: 16 }}>
-        <div style={{ color: COLORS.white, fontSize: 13, marginBottom: 6 }}>
+      <div style={{ marginBottom: 20 }}>
+        <div style={{ color: COLORS.white, fontSize: 15, fontWeight: 600, marginBottom: 8 }}>
           {raters.length} / {target} target raters
         </div>
-        <div style={{ height: 6, background: "#1F2937", borderRadius: 3, overflow: "hidden" }}>
+        <div style={{ height: 8, background: "#1F2937", borderRadius: 4, overflow: "hidden" }}>
           <div style={{ width: `${pct}%`, height: "100%", background: COLORS.orange }} />
         </div>
       </div>
 
-      <div style={{ display: "grid", gap: 10 }}>
+      <div style={{ display: "grid", gap: 12 }}>
         {raters.map((r) => (
-          <div key={r.id} style={{ background: "#1F2937", borderRadius: 12, padding: 14 }}>
-            <div style={{ display: "flex", justifyContent: "space-between" }}>
-              <div style={{ color: COLORS.white, fontWeight: 700, fontSize: 14 }}>{r.name}</div>
-              <div style={{ color: COLORS.gray, fontSize: 10 }}>
+          <div key={r.id} style={{ background: "#1F2937", borderRadius: 12, padding: 16 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+              <div style={{ color: COLORS.white, fontWeight: 600, fontSize: 16 }}>{r.name}</div>
+              <div style={{ color: "#9CA3AF", fontSize: 12 }}>
                 {new Date(r.created_at).toLocaleDateString()}
               </div>
             </div>
-            <div style={{ color: COLORS.gray, fontSize: 11, marginTop: 4 }}>
+            <div style={{ color: "#9CA3AF", fontSize: 13, marginTop: 6 }}>
               {r.email} · {r.phone}
             </div>
-            <div style={{ marginTop: 6, fontSize: 10, display: "flex", gap: 8 }}>
-              <span style={{ color: COLORS.gray }}>Age {r.age}</span>
+            <div style={{ marginTop: 8, fontSize: 12, display: "flex", gap: 12 }}>
+              <span style={{ color: "#9CA3AF" }}>Age {r.age}</span>
               <span style={{ color: "#34D399" }}>✓ Consent</span>
             </div>
           </div>
@@ -271,22 +278,22 @@ function HindiNotesTab({ ratings, raters }) {
   const promptIds = Object.keys(grouped);
 
   if (promptIds.length === 0) {
-    return <div style={{ color: COLORS.gray, fontSize: 13 }}>No Hindi mistakes reported yet.</div>;
+    return <div style={{ color: "#9CA3AF", fontSize: 15 }}>No Hindi mistakes reported yet.</div>;
   }
 
   return (
-    <div style={{ display: "grid", gap: 20 }}>
+    <div style={{ display: "grid", gap: 24 }}>
       {PROMPTS.filter((p) => grouped[p.id]).map((p) => (
         <div key={p.id}>
-          <div style={{ color: COLORS.orange, fontWeight: 700, fontSize: 14, marginBottom: 8 }}>
+          <div style={{ color: COLORS.orange, fontWeight: 700, fontSize: 16, marginBottom: 8 }}>
             {p.id} — {p.shop} · {p.event}
           </div>
           {grouped[p.id].length > 1 && (
-            <div style={{ color: COLORS.gray, fontSize: 11, marginBottom: 8 }}>
+            <div style={{ color: "#9CA3AF", fontSize: 13, marginBottom: 10 }}>
               {grouped[p.id].length} raters flagged this set
             </div>
           )}
-          <div style={{ display: "grid", gap: 8 }}>
+          <div style={{ display: "grid", gap: 10 }}>
             {grouped[p.id].map((r) => (
               <div
                 key={r.id}
@@ -294,11 +301,11 @@ function HindiNotesTab({ ratings, raters }) {
                   background: "#1F2937",
                   borderLeft: `3px solid ${COLORS.pink}`,
                   borderRadius: 8,
-                  padding: 12,
+                  padding: 14,
                 }}
               >
-                <div style={{ color: COLORS.white, fontSize: 13 }}>"{r.hindi_note}"</div>
-                <div style={{ color: COLORS.gray, fontSize: 11, marginTop: 6 }}>
+                <div style={{ color: COLORS.white, fontSize: 15, lineHeight: 1.5 }}>"{r.hindi_note}"</div>
+                <div style={{ color: "#9CA3AF", fontSize: 13, marginTop: 8 }}>
                   — {raterMap[r.rater_id] || "Unknown rater"}
                 </div>
               </div>
@@ -331,14 +338,14 @@ function Dashboard() {
   }, []);
 
   return (
-    <div style={{ minHeight: "100vh", background: "#111827", padding: 20 }}>
-      <div style={{ maxWidth: 800, margin: "0 auto" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 20 }}>
+    <div style={{ minHeight: "100vh", background: "#111827", padding: 24, fontFamily: FONT }}>
+      <div style={{ maxWidth: 820, margin: "0 auto" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 24 }}>
           <div>
-            <h1 style={{ color: COLORS.yellow, fontSize: 20, fontWeight: 800, margin: 0 }}>
+            <h1 style={{ color: COLORS.yellow, fontSize: 28, fontWeight: 800, margin: 0, letterSpacing: "-0.02em" }}>
               FestiveScript Results
             </h1>
-            <div style={{ color: COLORS.gray, fontSize: 12, marginTop: 4 }}>
+            <div style={{ color: "#9CA3AF", fontSize: 15, marginTop: 6 }}>
               {raters.length} raters · {ratings.length} picks recorded
             </div>
           </div>
@@ -346,11 +353,13 @@ function Dashboard() {
             onClick={() => navigate("/")}
             style={{
               background: "none",
-              border: `1px solid ${COLORS.blue}`,
+              border: `1.5px solid ${COLORS.blue}`,
               color: COLORS.blue,
               borderRadius: 10,
-              padding: "6px 12px",
-              fontSize: 12,
+              padding: "9px 16px",
+              fontSize: 14,
+              fontWeight: 600,
+              fontFamily: FONT,
               cursor: "pointer",
             }}
           >
@@ -361,7 +370,7 @@ function Dashboard() {
         <Tabs active={tab} onChange={setTab} />
 
         {loading ? (
-          <div style={{ color: COLORS.gray, fontSize: 13 }}>Loading...</div>
+          <div style={{ color: "#9CA3AF", fontSize: 15 }}>Loading...</div>
         ) : (
           <>
             {tab === "leaderboard" && <LeaderboardTab ratings={ratings} />}

@@ -230,17 +230,36 @@ export default function ConsentScreen() {
           </div>
         )}
 
-        <div style={{ textAlign: "center", marginTop: 24 }}>
-          <a
-            href="/admin"
-            onClick={(e) => {
-              e.preventDefault();
-              navigate("/admin");
+        <div style={{ textAlign: "center", marginTop: 28 }}>
+          <button
+            onClick={() => navigate("/admin")}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 7,
+              background: COLORS.white,
+              color: COLORS.orangeDark,
+              border: `1.5px solid ${COLORS.orangeLight}`,
+              borderRadius: 999,
+              padding: "10px 20px",
+              fontSize: 14,
+              fontWeight: 700,
+              cursor: "pointer",
+              fontFamily: "inherit",
+              boxShadow: "0 2px 12px rgba(0,0,0,0.08)",
+              transition: "background 0.15s, border-color 0.15s",
             }}
-            style={{ color: COLORS.gray, fontSize: 11, textDecoration: "none" }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = "#FFF7ED";
+              e.currentTarget.style.borderColor = COLORS.orange;
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = COLORS.white;
+              e.currentTarget.style.borderColor = COLORS.orangeLight;
+            }}
           >
-            Admin
-          </a>
+            🔒 Admin Dashboard
+          </button>
         </div>
       </div>
     </div>
